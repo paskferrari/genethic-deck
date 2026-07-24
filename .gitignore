@@ -1,0 +1,5 @@
+.shots/
+*.pdf
+index.html
+__pycache__/
+.DS_Store
