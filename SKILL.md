@@ -17,7 +17,8 @@ Installazione/aggiornamento: `bash install.sh` (oppure `git -C ~/.claude/skills/
 3. **Copia** `assets/template.html` come `index.html`, la cartella `assets/img/` (con `app/`) accanto e
    `assets/build_pdf.py`. Il template ha 7 slide d'esempio con un componente ciascuna:
    duplica e sostituisci i testi.
-4. **PDF:** `python3 build_pdf.py index.html Nome.pdf` (serve solo `playwright`; Pillow è
+4. **PDF:** `python3 build_pdf.py index.html Nome.pdf` (su **Windows**: `py build_pdf.py …`, perché
+   `python3` lì è il collegamento al Microsoft Store) (serve solo `playwright`; Pillow è
    facoltativo; usa il Chromium di `~/.cache/ms-playwright` se non c'è Chrome di sistema).
 5. **Verifica ogni PNG in `.shots/`**: niente overflow, niente testo sotto il footer, niente
    card mezze vuote. Correggi e rigenera.
