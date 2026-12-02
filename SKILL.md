@@ -1,72 +1,46 @@
 ---
 name: genethic-deck
-description: Trasforma qualsiasi documento (PDF, relazione, bolletta, Word, testo, pptx) in una presentazione/deck in stile GenEthic — keynote editoriale verde/lime, HTML→PDF pixel-perfect. Usa questa skill ogni volta che l'utente chiede di "abbellire", "impaginare", "fare un deck/una presentazione in stile GenEthic", o passa un documento da convertire. Mantiene TUTTO il contenuto, aggiunge immagini green luminose come asset.
+description: Trasforma qualsiasi documento o brief (PDF, relazione, bolletta, Word, testo, pptx, appunti) in una presentazione/deck in stile GenEthic — lo stesso stile «Giardino» dell'app soci (panna, tessere salvia/sole/cielo/pesca, Bricolage Grotesque + DM Sans, pill nera), HTML→PDF pixel-perfect. Usala ogni volta che si chiede di "abbellire", "impaginare", "fare un deck/una presentazione GenEthic", o si passa un documento da convertire. Mantiene TUTTO il contenuto.
 ---
 
-# GenEthic Deck — da documento a presentazione
+# GenEthic Deck — stile app «Giardino»
 
-Converti un documento sorgente in un deck a slide (1280×720) nello stile **GenEthic**:
-keynote editoriale, verde foglia + lime, bianco caldo, font Inter + Fraunces.
-Output finale: **PDF pixel-perfect** (una pagina per slide).
+Dal 02/12/2026 il deck GenEthic **usa la grafica dell'app soci** (`app.genethic.it`), non più lo stile
+keynote verde/lime con foto (archiviato in `assets/template-classico-2026-11.html` e
+`reference/style-guide-classico-2026-11.md`: si usa solo se Piero lo chiede esplicitamente).
+Token presi 1:1 dal CSS dell'app soci GenEthic.
+Installazione/aggiornamento: `bash install.sh` (oppure `git -C ~/.claude/skills/genethic-deck pull`).
 
-## Quando usarla
-Ogni volta che l'utente fornisce un contenuto (PDF, relazione tecnica, bolletta, analisi,
-documento Word, testo incollato, vecchia pptx) e vuole trasformarlo in una presentazione
-curata in brand GenEthic. Frasi tipo: «abbelliscimi questo», «fammi un deck GenEthic»,
-«impagina in stile GenEthic», «converti questo documento».
-
-## Workflow (segui in ordine)
-
-1. **Leggi TUTTO il documento sorgente.** Estrai ogni dato: numeri, tabelle, importi,
-   anomalie, note. **Non perdere né inventare nulla** — i numeri sono spesso reali e riservati.
-   Se è un PDF con tabelle, riportale fedelmente.
-
-2. **Mappa il contenuto in slide.** Una sezione logica = una slide. Tipico:
-   - Slide 1 = **cover** (titolo grande, sottotitolo, dati identificativi chiave, foto).
-   - Slide intermedie = una per sezione/tema (dati, costi, anomalie, calcoli, proposta…).
-   - Ultima = **riepilogo / prossimi passi / disclaimer**.
-   Punta a 8–14 slide. Se una slide è troppo densa, spezzala in due.
-
-3. **Copia il template.** Duplica `assets/template.html` come `index.html` nella cartella di
-   lavoro, e copia la cartella `assets/img/` accanto. Poi riempi le `<section class="slide">`
-   con i componenti (tabelle, stats, card, box, formule, timeline) — vedi `reference/style-guide.md`.
-
-4. **Immagini.** Servono foto **green, luminose, ottimistiche** (fotovoltaico, tetti solari,
-   campi, comunità, energia pulita). Due strade:
-   - **Riusa** un asset da `assets/img/` (già in brand): `solar-rooftop-hq.jpg` (cover ideale),
-     `aerial-nodes.jpg`, `tech-roof.png`, `wind-solar.jpg`, `cer-village.png`,
-     `youth-solar.jpg`, `community-crop.jpg`, `horizon.png`.
-   - **Genera HQ nuove** se il tema lo richiede: usa Gemini (`gemini.google.com`, via browser)
-     o un altro generatore. Prompt sempre in chiave **luminosa/green** (cielo azzurro, luce
-     naturale). Scarica a grandezza originale, mettile in `img/`.
-   - ⛔ **MAI foto dark/industriali cupe** (cabine elettriche buie, toni neri): non sono GenEthic.
-
-5. **Genera il PDF:** `python3 build_pdf.py index.html Nome-Deck.pdf`
-   (requisiti: `pip install playwright pillow` + Chrome/Chromium di sistema).
-
-6. **Verifica.** Apri le PNG in `.shots/` e controlla ogni slide: niente testo tagliato,
-   niente overflow, tabelle leggibili. Se una slide sfora, riduci font/righe o spezzala.
+## Workflow
+1. **Leggi tutto il sorgente.** Ogni numero 1:1, niente inventato. Cita fonte e data dei numeri in piccolo sulla slide.
+2. **Mappa in slide** (8–12): cover → sezioni → (1 slide «respiro» scura) → prossimi passi.
+3. **Copia** `assets/template.html` come `index.html`, la cartella `assets/img/` (con `app/`) accanto e
+   `assets/build_pdf.py`. Il template ha 7 slide d'esempio con un componente ciascuna:
+   duplica e sostituisci i testi.
+4. **PDF:** `python3 build_pdf.py index.html Nome.pdf` (serve solo `playwright`; Pillow è
+   facoltativo; usa il Chromium di `~/.cache/ms-playwright` se non c'è Chrome di sistema).
+5. **Verifica ogni PNG in `.shots/`**: niente overflow, niente testo sotto il footer, niente
+   card mezze vuote. Correggi e rigenera.
 
 ## Regole di stile (non negoziabili)
-- **Slide prevalentemente CHIARE** (`class="slide"`, sfondo bianco caldo). Usa `.dark`
-  (verde scuro) con parsimonia: **solo cover** (`.dark.on-photo`) **+ 1 slide "respiro"** per
-  il messaggio chiave. Un deck tutto scuro NON è GenEthic.
-- Palette: verde `--g-600 #1B7A3A`, lime `--lime #4FB22B` / `--lime-2 #7BD84A`, ink `#0A1F14`,
-  paper `#F3F6F1`. Numeri/parole chiave con `.grad` (gradiente verde→lime).
-- Font: **Inter** (testo) + **Fraunces** (`.serif`, per citazioni/formule).
-- Box di segnalazione: `.box.warn` (ambra = attenzione/anomalia), `.box.opp` (verde = opportunità).
-- Ogni slide (tranne cover/closing full) ha il footer `.ft` con nome progetto + numero pagina.
-- **Fedeltà assoluta ai dati.** Replica tabelle e importi 1:1. Non arrotondare, non riassumere
-  via i numeri.
+- Fondo **panna** `#fbf8f0`, testo **inchiostro** `#143224`. Una sola slide `.notte` (scura) per deck.
+- Contenuto in **tessere a tinta** arrotondate (28px): `.salvia` `.cielo` `.sole` `.pesca` `.crema`
+  `.bianca`, e `.profondo`/`.verde` con testo bianco. Mai due tessere adiacenti dello stesso colore.
+- Titoli **Bricolage Grotesque** 700 stretti; testo **DM Sans**; codici/URL **DM Mono** (`.mono`).
+- Etichetta di sezione = **pill nera** della nav (`.pill-nav` con numero nel pallino giallo).
+- Stati come nell'app: `.chip` (verde = Misurato/c'è), `.chip.stima` (blu), `.chip.attesa` (ambra).
+- Decoro = **sole giallo + foglie** (`.deco .sun/.leaf`), non foto stock. Immagini ammesse:
+  illustrazioni dell'app in `img/app/` (`onb-*`, `pianta-*`, `vuoto-*`),
+  schermate dell'app dentro `.phone`.
+- Bottone/CTA `.btn` verde `#1f6b2c`. Footer `.ft`: logo GenEthic + numero pagina in pillola.
+- **Privacy**: nelle schermate dell'app copri nome, avatar e codice del socio con `.oscura`
+  (blur) se il deck va a esterni. Mai «versato» per il capitale: «sottoscritto».
+- Fedeltà assoluta ai dati; una frase non verificata si ammorbidisce o si toglie.
 
-## Componenti disponibili
-Documentati con esempi in `reference/style-guide.md`. In breve:
-`.tbl` tabella dati · `.stats` numeri grandi · `.cards .c2/.c3/.c4` schede · `.box.warn/.opp`
-callout · `.fx` formula/codice · `.rows` elenco puntato · `.flow` 3 nodi valore ·
-`.tl` timeline 3 step · `.split` testo+foto · `.chip` logo · `.pill` etichetta.
-
-## File della skill
-- `assets/template.html` — template con CSS completo + slide-esempio per ogni componente.
-- `assets/build_pdf.py` — render HTML→PDF (Linux/macOS/Windows).
-- `assets/img/` — libreria foto green riutilizzabili, in brand.
-- `reference/style-guide.md` — palette, componenti, snippet copia-incolla, checklist.
+## File
+- `assets/template.html` — CSS completo + 7 slide d'esempio (cover salvia, testo+tessere, flusso a 3,
+  respiro scuro, 4 tappe, elenco+telefoni, chi-fa-cosa).
+- `assets/build_pdf.py` — HTML→PNG 2x→PDF.
+- `assets/img/app/` — logo, marchio, illustrazioni e schermate dell'app (senza dati personali).
+- `assets/img/` — le foto dello stile classico.
+- `reference/style-guide.md` — token e snippet.

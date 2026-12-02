@@ -1,19 +1,22 @@
 # genethic-deck — Claude Code skill
 
 Trasforma **qualsiasi documento** (PDF, relazione, bolletta, Word, testo, vecchia pptx) in una
-**presentazione in stile GenEthic**: keynote editoriale verde/lime, bianco caldo, font Inter +
-Fraunces. Output: **PDF pixel-perfect** (1280×720, una pagina per slide).
+**presentazione in stile GenEthic**, con la stessa grafica dell'app soci («Giardino»: fondo panna,
+tessere salvia/sole/cielo/pesca, Bricolage Grotesque + DM Sans, pill nera). Output: **PDF pixel-perfect** (1280×720, una pagina per slide).
 
 Basta dare a Claude Code un documento e chiedere «fammi un deck GenEthic» / «abbelliscimi questo»:
-la skill legge il contenuto integrale, lo mappa in slide, riempie il template, ci mette foto green
-luminose (libreria inclusa o generate HQ), e genera il PDF — mantenendo **tutti i dati 1:1**.
+la skill legge il contenuto integrale, lo mappa in slide, riempie il template, usa le illustrazioni
+dell'app (incluse in `assets/img/app/`), e genera il PDF — mantenendo **tutti i dati 1:1**.
+
+> **Aggiornamento dicembre 2026:** nuovo stile come l'app. Lo stile precedente resta in
+> `assets/template-classico-2026-11.html`. Per aggiornare: `git -C ~/.claude/skills/genethic-deck pull`.
 
 ## Installazione
 
 Claude Code carica in automatico le skill che trova in `~/.claude/skills/`.
 
 ```bash
-git clone https://github.com/<OWNER>/genethic-deck.git ~/.claude/skills/genethic-deck
+git clone https://github.com/paskferrari/genethic-deck.git ~/.claude/skills/genethic-deck
 ```
 
 Poi, in una sessione Claude Code, la skill compare fra quelle disponibili e si attiva quando
@@ -31,7 +34,7 @@ Serve un **Chrome/Chromium di sistema** (non serve scaricare browser Playwright)
 ## Uso manuale (senza Claude)
 ```bash
 cp assets/template.html index.html
-cp -r assets/img .
+cp -r assets/img .   # include img/app/
 # ...edita index.html con i tuoi contenuti...
 python3 assets/build_pdf.py index.html Mio-Deck.pdf
 ```

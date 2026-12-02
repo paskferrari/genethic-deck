@@ -14,7 +14,10 @@ Serve un Chrome/Chromium di sistema (nessun download di browser Playwright):
 """
 import os, sys, shutil, subprocess
 from playwright.sync_api import sync_playwright
-from PIL import Image  # noqa: F401  (assicura che Pillow sia installato)
+try:
+    from PIL import Image  # noqa: F401  (facoltativo)
+except ImportError:
+    pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HTML = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(HERE, "index.html")
@@ -27,6 +30,9 @@ SCALE = 2  # 1280x720 -> 2560x1440 per slide
 def find_chrome():
     if os.environ.get("CHROME_PATH") and os.path.exists(os.environ["CHROME_PATH"]):
         return os.environ["CHROME_PATH"]
+    import glob
+    for g in sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome")), reverse=True):
+        return g
     for c in ("chromium-browser", "chromium", "google-chrome", "google-chrome-stable", "chrome"):
         p = shutil.which(c)
         if p:
@@ -69,7 +75,7 @@ def main():
            "img{display:block;width:1280px;height:720px;page-break-after:always}")
     with open(print_html, "w") as f:
         f.write(f"<!doctype html><meta charset=utf-8><style>{css}</style>{body}")
-    subprocess.run([chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+    subprocess.run([chrome, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={OUT_PDF}", "file://" + print_html],
                    check=True, capture_output=True)
     print(f"\nPDF: {OUT_PDF}  ({os.path.getsize(OUT_PDF)//1024} KB, {len(paths)} pagine)")
